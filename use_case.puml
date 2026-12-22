@@ -1,0 +1,27 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Член семьи\n(Пользователь)" as User
+actor "Глава семьи\n(Администратор)" as Admin
+
+package "ИС «Учет домашнего хозяйства»" {
+    usecase "Авторизация и регистрация" as UC_Auth
+    usecase "Добавление дохода / расхода" as UC_AddTx
+    usecase "Просмотр истории операций" as UC_ViewTx
+    usecase "Просмотр баланса и отчетов" as UC_Reports
+    usecase "Управление категориями" as UC_Cat
+    usecase "Настройка месячного бюджета" as UC_Budget
+    usecase "Экспорт данных (JSON/CSV/XML/YAML)" as UC_Export
+}
+
+User --> UC_Auth
+User --> UC_AddTx
+User --> UC_ViewTx
+User --> UC_Reports
+
+Admin --|> User
+Admin --> UC_Cat
+Admin --> UC_Budget
+Admin --> UC_Export
+@enduml

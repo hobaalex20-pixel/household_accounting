@@ -1,0 +1,31 @@
+@startuml
+entity "users" as users {
+  * user_id : INTEGER <<PK>>
+  --
+  * name : TEXT
+  * login : TEXT <<UNIQUE>>
+  * password : TEXT
+  * role : TEXT
+}
+
+entity "categories" as categories {
+  * category_id : INTEGER <<PK>>
+  --
+  * name : TEXT <<UNIQUE>>
+  * type : TEXT
+  * budget_limit : REAL
+}
+
+entity "transactions" as transactions {
+  * transaction_id : INTEGER <<PK>>
+  --
+  * user_id : INTEGER <<FK>>
+  * category_id : INTEGER <<FK>>
+  * amount : REAL
+  * description : TEXT
+  * created_at : TEXT
+}
+
+users ||--o{ transactions
+categories ||--o{ transactions
+@enduml
